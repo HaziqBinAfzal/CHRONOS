@@ -1,0 +1,65 @@
+rules:
+  - id: chronos-python-shell-injection
+    languages: [python]
+    severity: ERROR
+    message: Shell execution requires input validation and security review.
+    pattern: subprocess.run(..., shell=True, ...)
+
+  - id: chronos-python-popen-shell
+    languages: [python]
+    severity: ERROR
+    message: Popen shell execution requires security review.
+    pattern: subprocess.Popen(..., shell=True, ...)
+
+  - id: chronos-python-eval
+    languages: [python]
+    severity: ERROR
+    message: Dynamic evaluation can execute arbitrary code.
+    pattern: eval(...)
+
+  - id: chronos-python-exec
+    languages: [python]
+    severity: WARNING
+    message: Dynamic code execution requires security review.
+    pattern: exec(...)
+
+  - id: chronos-python-pickle
+    languages: [python]
+    severity: ERROR
+    message: Deserializing untrusted pickle data can execute code.
+    pattern-either:
+      - pattern: pickle.loads(...)
+      - pattern: pickle.load(...)
+
+  - id: chronos-python-os-system
+    languages: [python]
+    severity: WARNING
+    message: Shell command execution requires review.
+    pattern: os.system(...)
+
+  - id: chronos-python-disabled-tls
+    languages: [python]
+    severity: ERROR
+    message: TLS certificate validation is disabled.
+    pattern-either:
+      - pattern: requests.get(..., verify=False, ...)
+      - pattern: requests.post(..., verify=False, ...)
+      - pattern: requests.request(..., verify=False, ...)
+
+  - id: chronos-python-unsafe-yaml
+    languages: [python]
+    severity: ERROR
+    message: Unsafe YAML deserialization requires review.
+    pattern: yaml.load(..., Loader=yaml.UnsafeLoader, ...)
+
+  - id: chronos-javascript-eval
+    languages: [javascript, typescript]
+    severity: ERROR
+    message: Dynamic JavaScript evaluation requires security review.
+    pattern: eval(...)
+
+  - id: chronos-javascript-innerhtml
+    languages: [javascript, typescript]
+    severity: WARNING
+    message: HTML injection sink requires sanitization review.
+    pattern: $ELEMENT.innerHTML = $VALUE

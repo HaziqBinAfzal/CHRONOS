@@ -1,0 +1,66 @@
+name: CHRONOS Continuous Integration
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Source Quality
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Configure Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install linting engine
+        run: python -m pip install ruff==0.11.13
+
+      - name: Inspect application source
+        run: ruff check applications tests/unit scripts
+
+  validation:
+    name: Build and Validate
+    needs: lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Configure Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Execute validation pipeline
+        id: pipeline
+        run: bash scripts/ci.sh
+
+      - name: Upload verified release candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: chronos-${{ github.sha }}
+          path: ${{ steps.pipeline.outputs.artifact_dir }}/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Record successful validation
+        run: |
+          echo "## CHRONOS Validation Passed" >> "$GITHUB_STEP_SUMMARY"
+          echo "Build, unit tests and HTTP checks passed." >> "$GITHUB_STEP_SUMMARY"
+          echo "Container artifact and integrity evidence generated." >> "$GITHUB_STEP_SUMMARY"

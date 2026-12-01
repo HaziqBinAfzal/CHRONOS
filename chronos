@@ -1,0 +1,150 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+cd "$ROOT"
+
+case "${1:-help}" in
+
+    validate)
+        shift
+        exec python3 scripts/pipeline.py "$@"
+        ;;
+
+    benchmark)
+        shift
+        exec bash scripts/run_benchmark.sh "$@"
+        ;;
+
+    investigate)
+        shift
+        exec python3 scripts/investigate.py "$@"
+        ;;
+
+    test)
+        exec python3 -m unittest discover \
+            -s tests/unit -v
+        ;;
+
+    verify)
+        exec python3 scripts/verify_pipeline.py
+        ;;
+
+    verify-release)
+        shift
+        exec python3 scripts/verify_release.py "$@"
+        ;;
+
+    deploy)
+        shift
+        exec python3 scripts/deploy.py deploy "$@"
+        ;;
+
+    rollback)
+        exec python3 scripts/deploy.py rollback
+        ;;
+
+    deployment-status)
+        exec python3 scripts/deploy.py status
+        ;;
+
+    gateway)
+        exec python3 -m backend.engines.deployment.gateway
+        ;;
+
+    api)
+        exec python3 -m backend.api.server
+        ;;
+
+    start|stop|restart|services)
+        ACTION="$1"
+        if [[ "$ACTION" == "services" ]]; then
+            ACTION="status"
+        fi
+        case "$ACTION" in
+            start)
+                python3 scripts/services.py start
+                python3 -m scripts.workspace_workers start
+                ;;
+            stop)
+                python3 -m scripts.workspace_workers stop
+                python3 scripts/services.py stop
+                ;;
+            restart)
+                python3 -m scripts.workspace_workers stop
+                python3 scripts/services.py stop
+
+                for attempt in $(seq 1 20); do
+                    if ! ss -H -ltn '( sport = :8790 or sport = :8780 or sport = :8791 )' | grep -q .; then
+                        break
+                    fi
+                    sleep 1
+                done
+
+                python3 scripts/services.py start
+                python3 -m scripts.workspace_workers start
+                ;;
+            status)
+                python3 scripts/services.py status
+                python3 -m scripts.workspace_workers status
+                ;;
+        esac
+        ;;
+
+    status)
+        python3 - <<'PY'
+import json
+from pathlib import Path
+
+paths = sorted(
+    Path("storage/pipelines").glob("*/pipeline.json"),
+    key=lambda path: path.stat().st_mtime,
+    reverse=True
+)
+
+print("CHRONOS / PIPELINE HISTORY")
+print("=" * 55)
+
+for path in paths[:10]:
+
+    report = json.loads(path.read_text())
+
+    print(
+        report["run_id"],
+        report["status"].upper(),
+        "release=" + str(report["release_permitted"]),
+        "findings=" + str(len(report["findings"]))
+    )
+
+if not paths:
+    print("No pipeline executions recorded.")
+PY
+        ;;
+
+    help)
+        echo "CHRONOS / SOFTWARE VALIDATION INTELLIGENCE"
+        echo ""
+        echo "./chronos validate      Execute release pipeline"
+        echo "./chronos benchmark     Run performance measurements"
+        echo "./chronos investigate   Investigate commit history"
+        echo "./chronos test          Run automated unit tests"
+        echo "./chronos verify        Execute acceptance scenarios"
+        echo "./chronos verify-release RUN_ID  Verify release integrity"
+        echo "./chronos deploy RUN_ID   Deploy approved release"
+        echo "./chronos rollback        Restore previous release"
+        echo "./chronos deployment-status  Inspect active deployment"
+        echo "./chronos gateway         Start live application gateway"
+        echo "./chronos api            Start intelligence backend"
+        echo "./chronos start          Start complete platform"
+        echo "./chronos stop           Stop platform services"
+        echo "./chronos restart        Restart platform services"
+        echo "./chronos services       Service health status"
+        echo "./chronos status        Display pipeline history"
+        ;;
+
+    *)
+        echo "Unknown command: $1" >&2
+        exit 1
+        ;;
+esac

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>CHRONOS — Intelligence</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+
+<body>
+
+<header>
+    <a href="./index.html" class="brand">
+        <span class="brand-symbol">◈</span>
+        CHRONOS
+    </a>
+
+    <span class="system-status" id="connection">
+        CONNECTING
+    </span>
+
+    <button id="reset">New investigation</button>
+</header>
+
+<main>
+
+    <section id="welcome">
+
+        <div class="identity">
+
+            <svg class="core" viewBox="0 0 360 240"
+            aria-hidden="true">
+
+                <circle cx="180" cy="120" r="94"
+                class="ring"/>
+                <circle cx="180" cy="120" r="72"
+                class="ring"/>
+                <circle cx="180" cy="120" r="48"
+                class="ring"/>
+
+                <g class="rotation">
+                    <ellipse cx="180" cy="120"
+                    rx="134" ry="38"
+                    transform="rotate(-35 180 120)"
+                    class="orbit"/>
+                    <ellipse cx="180" cy="120"
+                    rx="134" ry="38"
+                    transform="rotate(35 180 120)"
+                    class="orbit"/>
+                    <circle cx="274" cy="120"
+                    r="3" class="particle"/>
+                </g>
+
+                <g class="rotation reverse">
+                    <circle cx="180" cy="48"
+                    r="3" class="particle"/>
+                    <circle cx="108" cy="120"
+                    r="2" class="particle"/>
+                </g>
+
+                <circle cx="180" cy="120" r="26"
+                class="center"/>
+
+                <path d="M180 103V137M163 120H197
+                M168 108L192 132M192 108L168 132"
+                class="center-mark"/>
+
+            </svg>
+
+            <small>ENGINEERING INTELLIGENCE</small>
+            <h1>Understand your<br><em>entire repository.</em></h1>
+
+            <p>
+                Connect a project. Let CHRONOS investigate.
+            </p>
+
+        </div>
+
+        <form id="investigation-form" class="composer">
+
+            <div class="repository-input">
+                <span>↳</span>
+
+                <input id="repository"
+                placeholder="https://github.com/owner/repository"
+                aria-label="GitHub repository URL"
+                autocomplete="off">
+            </div>
+
+            <div class="existing">
+                <select id="projects"
+                aria-label="Existing repository">
+                    <option value="">
+                        Or select an existing repository
+                    </option>
+                </select>
+            </div>
+
+            <textarea id="question"
+            aria-label="Investigation question"
+            maxlength="1000"
+            placeholder="Analyze my project and identify what needs improvement."></textarea>
+
+            <div class="composer-footer">
+                <small>READ-ONLY SOURCE ASSESSMENT</small>
+                <button type="submit"
+                class="primary">Investigate <span>↑</span></button>
+            </div>
+        </form>
+
+        <div class="suggestions">
+
+            <button data-question="Analyze the architecture and explain the main components.">
+                Understand architecture
+            </button>
+
+            <button data-question="Investigate security controls, vulnerabilities and engineering weaknesses.">
+                Security assessment
+            </button>
+
+            <button data-question="Explain whether this software is ready for release and what evidence is missing.">
+                Release readiness
+            </button>
+
+        </div>
+
+    </section>
+
+    <section id="conversation" hidden>
+
+        <div class="session-heading">
+            <small>ACTIVE INVESTIGATION</small>
+            <h2 id="session-name"></h2>
+        </div>
+
+        <div id="messages" aria-live="polite"></div>
+
+        <section id="activity" hidden>
+            <div class="activity-heading">
+                <span class="pulse"></span>
+                <span id="activity-title">
+                    Investigating repository
+                </span>
+            </div>
+            <div id="stages"></div>
+        </section>
+
+        <form id="followup" class="composer" hidden>
+            <textarea id="followup-question"
+            maxlength="700"
+            aria-label="Follow-up question"
+            placeholder="Ask a follow-up question..."></textarea>
+
+            <div class="composer-footer">
+                <small>REPOSITORY CONTEXT</small>
+                <button type="submit" class="primary">
+                    Ask <span>↑</span>
+                </button>
+            </div>
+        </form>
+
+    </section>
+
+    <p id="error" role="alert"></p>
+
+</main>
+
+<footer>
+    <span>LOCAL INTELLIGENCE</span>
+    <span>NO AUTOMATIC DEPLOYMENT</span>
+    <a href="../chronos-v3/index.html">Engineering tools ↗</a>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "p50_increase_pct": 25,
+  "p95_increase_pct": 35,
+  "throughput_reduction_pct": 20,
+  "memory_increase_pct": 30,
+  "maximum_variability_pct": 15
+}

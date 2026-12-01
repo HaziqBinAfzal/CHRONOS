@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>CHRONOS — Intelligence OS</title>
+<link rel="stylesheet" href="./aether.css">
+<script src="../chronos-v3/intelligence.js" defer></script>
+<script src="./aether.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+    <button class="wordmark" id="home" aria-label="Home">
+        <span class="mark"></span>
+        CHRONOS
+    </button>
+
+    <span class="top-label">INTELLIGENCE OS</span>
+
+    <div class="top-actions">
+        <select id="project" aria-label="Repository"></select>
+        <button id="command" aria-label="Command search">⌘ K</button>
+        <span id="connection" class="connection">CONNECTING</span>
+    </div>
+</header>
+
+<div class="shell">
+    <nav id="rail" aria-label="Engineering navigation"></nav>
+
+    <main id="canvas">
+
+        <section id="overview">
+
+            <div class="page-heading">
+                <div>
+                    <div class="eyebrow" id="context">WORKSPACE</div>
+                    <h1>Engineering,<br><em>in focus.</em></h1>
+                    <p>One environment. Complete visibility.</p>
+                </div>
+
+                <div class="clock">
+                    <span id="clock">--:--</span>
+                    <small>LOCAL TIME</small>
+                </div>
+            </div>
+
+            <div class="main-grid">
+
+                <section class="core">
+                    <div class="panel-label">
+                        <span>01 / INTELLIGENCE CORE</span>
+                        <span>INTERACTIVE</span>
+                    </div>
+
+                    <svg id="orbit" viewBox="0 0 640 470"
+                    aria-label="Interactive engineering navigation"></svg>
+
+                    <div class="core-footer">
+                        <div>
+                            <small id="node-index">ENGINEERING SYSTEM</small>
+                            <h3 id="node-name">Intelligence</h3>
+                            <p id="node-description"></p>
+                        </div>
+
+                        <button id="open-node" class="round-button"
+                        aria-label="Open selected workspace">↗</button>
+                    </div>
+                </section>
+
+                <aside class="signals">
+                    <div class="panel-label">
+                        <span>02 / SYSTEM SIGNALS</span>
+                        <span id="freshness">CONNECTING</span>
+                    </div>
+
+                    <div id="metrics"></div>
+
+                    <div class="release-signal">
+                        <small>RELEASE INTELLIGENCE</small>
+                        <div id="release-status">
+                            Awaiting evidence
+                        </div>
+                        <p id="release-description"></p>
+                    </div>
+                </aside>
+
+            </div>
+
+            <form id="composer">
+                <span class="composer-symbol">✳</span>
+                <input id="question" autocomplete="off"
+                placeholder="Ask your engineering workspace..."
+                aria-label="Question">
+                <button type="submit" aria-label="Investigate">↑</button>
+            </form>
+
+            <div class="lower-label">
+                <span>LOCAL COMPUTE / PRIVATE WORKSPACE</span>
+                <span>ADVISORY INTELLIGENCE</span>
+            </div>
+
+        </section>
+
+        <section id="detail" hidden></section>
+
+    </main>
+</div>
+
+<dialog id="palette">
+    <div class="palette-top">
+        <input id="search" placeholder="Jump to a workspace..."
+        aria-label="Search workspaces">
+        <button id="close-palette" aria-label="Close">×</button>
+    </div>
+    <div id="results"></div>
+</dialog>
+
+<footer>
+    <span><i></i> CHRONOS / AETHER</span>
+    <span id="footer-status">SYSTEM INITIALIZATION</span>
+    <a href="../chronos-v3/index.html">V3 workspace ↗</a>
+</footer>
+
+</body>
+</html>

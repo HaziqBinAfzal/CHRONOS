@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CHRONOS — Engineering Intelligence</title>
+<link rel="stylesheet" href="./style.css">
+<script src="./observatory.js" defer></script>
+<script src="./repository.js" defer></script>
+<script src="./pipeline.js" defer></script>
+<script src="./security.js" defer></script>
+<script src="./remediation.js" defer></script>
+<script src="./performance.js" defer></script>
+<script src="./intelligence.js" defer></script>
+<script src="./missions.js" defer></script>
+<script src="./releases.js" defer></script>
+<script src="./app.js" defer></script>
+<link rel="stylesheet" href="./premium.css">
+<script src="./premium.js" defer></script>
+</head>
+<body>
+<header>
+<button class="brand" id="home">
+<svg viewBox="0 0 40 40" width="30" fill="none" stroke="currentColor">
+<circle cx="20" cy="20" r="17"/>
+<circle cx="20" cy="20" r="10"/>
+<path d="M20 0V40M0 20H40"/>
+</svg>
+CHRONOS
+</button>
+<small>ENGINEERING INTELLIGENCE / V3</small>
+<button id="launch">Open workspace</button>
+</header>
+
+<main id="landing">
+<section class="hero">
+<div class="intro">
+<small>01 / ENGINEERING SYSTEMS</small>
+<h1>Engineering<br><em>in full view.</em></h1>
+<p>Understand the source. Inspect the execution.
+Establish the evidence.</p>
+<p>One local intelligence environment for software
+engineering, security and controlled operations.</p>
+<button class="primary" id="enter">Enter workspace ↗</button>
+<div class="spec">
+<span>COMPUTE MODEL</span><b>Local intelligence</b>
+<span>EVIDENCE MODEL</span><b>Source-bound</b>
+<span>EXECUTION MODEL</span><b>Controlled</b>
+</div>
+</div>
+<div class="drawing">
+<div class="figurebar">
+<small>FIG 01 / ENGINEERING LIFECYCLE</small>
+<div class="controls">
+<button id="mode">Architecture</button>
+<button id="play">Play</button>
+<button id="reset">Reset</button>
+</div>
+</div>
+<svg id="diagram" viewBox="0 0 700 620"
+aria-label="Interactive engineering workflow"></svg>
+<div class="inspector">
+<small id="stage-number"></small>
+<h2 id="stage-title"></h2>
+<p id="stage-description"></p>
+</div>
+<div class="figurebar">
+<small>SELECT A COMPONENT / ILLUSTRATIVE MODEL</small>
+<label>Zoom <input id="zoom" type="range"
+min="75" max="120" value="100"></label>
+</div>
+</div>
+</section>
+<section class="disciplines">
+<small>02 / ENGINEERING DISCIPLINES</small>
+<h2>From source to evidence.</h2>
+<div id="discipline-list"></div>
+</section>
+</main>
+
+<main id="workspace" hidden>
+<aside>
+<small>ENGINEERING WORKSPACE</small>
+<select id="project" aria-label="Repository"></select>
+<nav id="navigation"></nav>
+<a href="/">Classic workspace</a>
+</aside>
+<section class="content">
+<div class="heading">
+<div>
+<small>CHRONOS / OPERATIONS</small>
+<h2 id="view-title">Overview</h2>
+</div>
+<button id="refresh">Refresh</button>
+</div>
+<div id="connection" role="status">Connecting</div>
+<div id="content"></div>
+</section>
+</main>
+
+<footer>
+<small>CHRONOS / ENGINEERING SYSTEMS</small>
+<small>LOCAL WORKSPACE / V3</small>
+</footer>
+</body>
+</html>

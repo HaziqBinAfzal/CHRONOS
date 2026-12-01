@@ -1,0 +1,26 @@
+{
+  "recorded_at": "2026-11-30T16:52:20.061655+00:00",
+  "engines": {
+    "gitleaks": {
+      "source_image": "zricethezav/gitleaks:latest",
+      "image_id": "sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f",
+      "repository_digests": [
+        "zricethezav/gitleaks@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f"
+      ]
+    },
+    "semgrep": {
+      "source_image": "semgrep/semgrep:latest",
+      "image_id": "sha256:6e1b04340e60e910fbb4ddbf3c857ab0918f064417ad5ac530014ccb3cf8c8f1",
+      "repository_digests": [
+        "semgrep/semgrep@sha256:6e1b04340e60e910fbb4ddbf3c857ab0918f064417ad5ac530014ccb3cf8c8f1"
+      ]
+    },
+    "trivy": {
+      "source_image": "aquasec/trivy:latest",
+      "image_id": "sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb",
+      "repository_digests": [
+        "aquasec/trivy@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb"
+      ]
+    }
+  }
+}

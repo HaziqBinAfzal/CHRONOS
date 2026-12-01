@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "required_engines": [
+    "gitleaks",
+    "semgrep",
+    "trivy"
+  ],
+  "blocking_severities": [
+    "critical",
+    "high"
+  ],
+  "block_exposed_credentials": true,
+  "block_incomplete_scans": true,
+  "block_scanner_errors": true,
+  "require_human_review_for_medium": true,
+  "ai_can_override_policy": false,
+  "automatic_remediation": false,
+  "automatic_deployment": false,
+  "maximum_scan_duration_seconds": 600,
+  "maximum_database_age_hours": 48
+}
